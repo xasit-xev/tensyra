@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 // Verify folder spelling ("assests" vs "assets") and that `@/public` resolves in jsconfig/tsconfig
-import logo from "@/public/assests/logo/logo.jpg";
+import logo from "@/public/assests/logo/logo.svg";
 
 const NAV_ITEMS = [
     { label: "Services", href: "/services", dropdownKey: "services" },
@@ -16,15 +16,15 @@ const NAV_ITEMS = [
 
 const SERVICE_CATEGORIES = [
     {
-        id: "marketing",
-        name: "Marketing",
+        id: "ai-ml",
+        name: "AI & Machine Learning",
         countLabel: "6 services",
         tagline:
-            "Organic growth that compounds: search, content, social and lifecycle.",
-        metricValue: "3×",
-        metricLabel: "avg. organic traffic in 12 months*",
-        auditLabel: "Get a free SEO audit",
-        auditHref: "/audit?focus=seo",
+            "Production Artificial Intelligence, ML models and Neural Networks built to scale.",
+        metricValue: "98.4%",
+        metricLabel: "avg. model accuracy in production*",
+        auditLabel: "Get a free AI readiness audit",
+        auditHref: "/audit?focus=ai-ml",
         sidebarIcon: (
             <svg
                 viewBox="0 0 24 24"
@@ -35,16 +35,103 @@ const SERVICE_CATEGORIES = [
                 strokeLinejoin="round"
                 className="h-5 w-5"
             >
-                <path d="M3 17l6-6 4 4 8-8" />
-                <path d="M17 7h4v4" />
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
             </svg>
         ),
         items: [
             {
-                title: "SEO",
+                title: "Machine Learning (ML)",
                 description:
-                    "Technical, on-page and local SEO that ranks on Google and AI search",
-                href: "/services/seo",
+                    "Custom supervised and unsupervised ML pipelines using Python and Scikit-learn",
+                href: "/services/machine-learning",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <circle cx="6" cy="6" r="2.5" />
+                        <circle cx="18" cy="6" r="2.5" />
+                        <circle cx="12" cy="18" r="2.5" />
+                        <path d="M8.2 7.5 11 15.8M15.8 7.5 13 15.8M8.5 6h7" />
+                    </svg>
+                ),
+            },
+            {
+                title: "Deep Learning & Neural Networks",
+                description:
+                    "Multi-layer Neural Networks and Transformers built with PyTorch, TensorFlow & Keras",
+                href: "/services/deep-learning",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <circle cx="5" cy="7" r="2" />
+                        <circle cx="5" cy="17" r="2" />
+                        <circle cx="12" cy="5" r="2" />
+                        <circle cx="12" cy="12" r="2" />
+                        <circle cx="12" cy="19" r="2" />
+                        <circle cx="19" cy="12" r="2" />
+                        <path d="M7 7l3-1.5M7 7l3 4.5M7 17l3-4.5M7 17l3 1.5M14 5.5l3 5.5M14 12h3M14 18.5l3-5.5" />
+                    </svg>
+                ),
+            },
+            {
+                title: "Natural Language Processing",
+                description:
+                    "Semantic search, sentiment analysis and multilingual NLP powered by Hugging Face",
+                href: "/services/nlp",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                ),
+            },
+            {
+                title: "Computer Vision",
+                description:
+                    "Real-time object detection, OCR, defect inspection and spatial video intelligence",
+                href: "/services/computer-vision",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                ),
+            },
+            {
+                title: "Predictive Analytics",
+                description:
+                    "Demand forecasting, churn scoring and risk modeling for proactive decisions",
+                href: "/services/predictive-analytics",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -61,86 +148,10 @@ const SERVICE_CATEGORIES = [
                 ),
             },
             {
-                title: "Content Marketing",
+                title: "MLOps & Model Serving",
                 description:
-                    "Blogs, landing pages and thought leadership that convert",
-                href: "/services/content-marketing",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <rect x="5" y="3" width="14" height="18" rx="2" />
-                        <path d="M9 7h6M9 11h6M9 15h4" />
-                    </svg>
-                ),
-            },
-            {
-                title: "Social Media Marketing",
-                description:
-                    "Always-on content and community for Instagram, LinkedIn and TikTok",
-                href: "/services/social-media",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                ),
-            },
-            {
-                title: "Influencer Marketing",
-                description: "Creator campaigns across the US, the GCC and India",
-                href: "/services/influencer-marketing",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                ),
-            },
-            {
-                title: "Email & Automation",
-                description:
-                    "Lifecycle emails, WhatsApp flows and nurture journeys",
-                href: "/services/email-automation",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <rect x="3" y="5" width="18" height="14" rx="2" />
-                        <path d="m3 7 9 6 9-6" />
-                    </svg>
-                ),
-            },
-            {
-                title: "Online Reputation",
-                description: "Reviews, ratings and brand-search management",
-                href: "/services/online-reputation",
+                    "Automated training pipelines, drift monitoring and low-latency GPU inference",
+                href: "/services/mlops",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -159,15 +170,15 @@ const SERVICE_CATEGORIES = [
         ],
     },
     {
-        id: "advertising",
-        name: "Advertising",
+        id: "generative-ai",
+        name: "Generative AI & LLMs",
         countLabel: "6 services",
         tagline:
-            "Full-funnel paid acquisition engineered for measurable ROAS and pipeline.",
-        metricValue: "4.2×",
-        metricLabel: "avg. return on ad spend*",
-        auditLabel: "Get a free Ads audit",
-        auditHref: "/audit?focus=ads",
+            "Custom Large Language Models, RAG architectures and autonomous AI Automation.",
+        metricValue: "10×",
+        metricLabel: "faster workflow execution with AI*",
+        auditLabel: "Get a free GenAI audit",
+        auditHref: "/audit?focus=genai",
         sidebarIcon: (
             <svg
                 viewBox="0 0 24 24"
@@ -178,17 +189,74 @@ const SERVICE_CATEGORIES = [
                 strokeLinejoin="round"
                 className="h-5 w-5"
             >
-                <circle cx="12" cy="12" r="9" />
-                <circle cx="12" cy="12" r="5" />
-                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                <path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9L19 17z" />
             </svg>
         ),
         items: [
             {
-                title: "Google & Search Ads",
+                title: "Generative AI Systems",
                 description:
-                    "High-intent search, Shopping and Performance Max campaigns",
-                href: "/services/google-ads",
+                    "Enterprise copilots, multimodal synthesis and domain-tuned AI applications",
+                href: "/services/generative-ai",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                ),
+            },
+            {
+                title: "Large Language Models (LLMs)",
+                description:
+                    "Fine-tuning, LoRA adaptation and evaluation using OpenAI and Hugging Face",
+                href: "/services/llms",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <rect x="5" y="3" width="14" height="18" rx="2" />
+                        <path d="M9 7h6M9 11h6M9 15h4" />
+                    </svg>
+                ),
+            },
+            {
+                title: "AI Automation & Agents",
+                description:
+                    "Autonomous multi-agent workflows orchestrated with LangChain and tool APIs",
+                href: "/services/ai-automation",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                    </svg>
+                ),
+            },
+            {
+                title: "RAG & Vector Search",
+                description:
+                    "Retrieval-augmented generation over private knowledge bases with citations",
+                href: "/services/rag-search",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -205,10 +273,10 @@ const SERVICE_CATEGORIES = [
                 ),
             },
             {
-                title: "Paid Social",
+                title: "Conversational AI Copilots",
                 description:
-                    "Meta, LinkedIn and TikTok campaigns built to scale CAC efficiently",
-                href: "/services/paid-social",
+                    "Context-aware voice and chat assistants integrated with internal systems",
+                href: "/services/conversational-ai",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -219,16 +287,16 @@ const SERVICE_CATEGORIES = [
                         strokeLinejoin="round"
                         className="h-5 w-5"
                     >
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
                     </svg>
                 ),
             },
             {
-                title: "Programmatic & Display",
+                title: "AI Guardrails & Alignment",
                 description:
-                    "Cross-channel retargeting and account-based display media",
-                href: "/services/programmatic",
+                    "Hallucination testing, PII redaction, prompt security and model governance",
+                href: "/services/ai-guardrails",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -239,81 +307,23 @@ const SERVICE_CATEGORIES = [
                         strokeLinejoin="round"
                         className="h-5 w-5"
                     >
-                        <rect x="3" y="3" width="18" height="14" rx="2" />
-                        <path d="M8 21h8M12 17v4" />
-                    </svg>
-                ),
-            },
-            {
-                title: "YouTube & Video Ads",
-                description:
-                    "Thumb-stopping creative and full-funnel video sequencing",
-                href: "/services/video-ads",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <polygon points="6 4 20 12 6 20 6 4" />
-                    </svg>
-                ),
-            },
-            {
-                title: "Ad Creative Studio",
-                description:
-                    "Rapid UGC, motion graphics and static ad iteration every week",
-                href: "/services/ad-creative",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <path d="M12 19l7-7 3 3-7 7-3-3z" />
-                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-                    </svg>
-                ),
-            },
-            {
-                title: "Landing Page CRO",
-                description:
-                    "A/B tested funnels and conversion architecture for paid clicks",
-                href: "/services/cro",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <path d="M4 14h6v6H4zM14 4h6v6h-6zM14 14l6 6M4 4l6 6" />
+                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                     </svg>
                 ),
             },
         ],
     },
     {
-        id: "technology",
-        name: "Technology",
+        id: "data-science",
+        name: "Data Science & Analytics",
         countLabel: "6 services",
         tagline:
-            "Fast web engineering, clean tracking and AI workflows that power growth.",
-        metricValue: "99+",
-        metricLabel: "Core Web Vitals performance*",
-        auditLabel: "Get a free Tech audit",
-        auditHref: "/audit?focus=tech",
+            "End-to-end Data Science, Data Analytics and high-throughput pipelines for AI.",
+        metricValue: "4.5×",
+        metricLabel: "faster data-to-decision velocity*",
+        auditLabel: "Get a free Data audit",
+        auditHref: "/audit?focus=data",
         sidebarIcon: (
             <svg
                 viewBox="0 0 24 24"
@@ -324,16 +334,15 @@ const SERVICE_CATEGORIES = [
                 strokeLinejoin="round"
                 className="h-5 w-5"
             >
-                <rect x="3" y="4" width="18" height="13" rx="2" />
-                <path d="M8 21h8M12 17v4" />
+                <path d="M18 20V10M12 20V4M6 20v-6" />
             </svg>
         ),
         items: [
             {
-                title: "Web & App Engineering",
+                title: "Data Science",
                 description:
-                    "High-converting Next.js websites, storefronts and web apps",
-                href: "/services/web-engineering",
+                    "Statistical modeling, hypothesis testing and Python workflows with Pandas & NumPy",
+                href: "/services/data-science",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -344,16 +353,15 @@ const SERVICE_CATEGORIES = [
                         strokeLinejoin="round"
                         className="h-5 w-5"
                     >
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
+                        <path d="M9 3h6M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3" />
                     </svg>
                 ),
             },
             {
-                title: "Analytics & Attribution",
+                title: "Data Analytics & BI",
                 description:
-                    "Server-side GTM, GA4, Meta CAPI and revenue attribution",
-                href: "/services/analytics",
+                    "Executive telemetry, cohort analysis and warehouse modeling powered by SQL",
+                href: "/services/data-analytics",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -369,10 +377,10 @@ const SERVICE_CATEGORIES = [
                 ),
             },
             {
-                title: "CRM & RevOps",
+                title: "Data Engineering & ETL",
                 description:
-                    "HubSpot, Salesforce and pipeline automation end-to-end",
-                href: "/services/crm-revops",
+                    "Reliable batch and streaming pipelines built for ML training readiness",
+                href: "/services/data-engineering",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -383,56 +391,17 @@ const SERVICE_CATEGORIES = [
                         strokeLinejoin="round"
                         className="h-5 w-5"
                     >
-                        <circle cx="12" cy="12" r="3" />
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                        <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
                     </svg>
                 ),
             },
             {
-                title: "AI Agents & Workflows",
+                title: "Feature Stores & Lakehouses",
                 description:
-                    "Custom AI support, lead qualification and internal ops tools",
-                href: "/services/ai-workflows",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                    </svg>
-                ),
-            },
-            {
-                title: "E-Commerce Systems",
-                description:
-                    "Shopify Plus, headless checkout and subscription optimization",
-                href: "/services/ecommerce",
-                icon: (
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                    >
-                        <circle cx="9" cy="21" r="1" />
-                        <circle cx="20" cy="21" r="1" />
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                    </svg>
-                ),
-            },
-            {
-                title: "UI/UX & Design Systems",
-                description:
-                    "Product interfaces, design tokens and conversion-led UX",
-                href: "/services/design-systems",
+                    "Unified structured and vector datasets curated for TensorFlow & PyTorch",
+                href: "/services/feature-stores",
                 icon: (
                     <svg
                         viewBox="0 0 24 24"
@@ -450,6 +419,46 @@ const SERVICE_CATEGORIES = [
                     </svg>
                 ),
             },
+            {
+                title: "Anomaly & Fraud Detection",
+                description:
+                    "Real-time outlier detection across financial, IoT and operational streams",
+                href: "/services/anomaly-detection",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <path d="M12 9v4M12 17h.01" />
+                        <path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z" />
+                    </svg>
+                ),
+            },
+            {
+                title: "AI Platform Architecture",
+                description:
+                    "Scalable Python APIs, GPU orchestration and cloud-native AI infrastructure",
+                href: "/services/ai-architecture",
+                icon: (
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                    >
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                ),
+            },
         ],
     },
 ];
@@ -457,7 +466,7 @@ const SERVICE_CATEGORIES = [
 const COMPANY_ITEMS = [
     {
         title: "About Us",
-        description: "Our story, values and leadership",
+        description: "Our AI lab, values and leadership",
         href: "/company/about",
         icon: (
             <svg
@@ -477,7 +486,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Our Work",
-        description: "Case studies and campaign results",
+        description: "Deployed AI systems and ML case studies",
         href: "/work",
         icon: (
             <svg
@@ -500,7 +509,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Industries",
-        description: "Real estate, e-commerce, healthcare, ...",
+        description: "Healthcare, fintech, retail, logistics...",
         href: "/industries",
         icon: (
             <svg
@@ -519,7 +528,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "How We Work",
-        description: "Our process from audit to scale",
+        description: "From data audit to production AI scale",
         href: "/company/process",
         icon: (
             <svg
@@ -540,7 +549,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Pricing",
-        description: "Retainers, projects and performance ...",
+        description: "Advisory, custom models and MLOps...",
         href: "/pricing",
         icon: (
             <svg
@@ -560,7 +569,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Insights",
-        description: "Guides and news on marketing and te...",
+        description: "Research on LLMs, ML and data science",
         href: "/insights",
         icon: (
             <svg
@@ -581,7 +590,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Contact Us",
-        description: "Talk to a strategist today",
+        description: "Talk to an AI architect today",
         href: "/contact",
         icon: (
             <svg
@@ -600,7 +609,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Partner Program",
-        description: "White-label and referral partnerships",
+        description: "Enterprise AI and integration partners",
         href: "/company/partners",
         icon: (
             <svg
@@ -621,7 +630,7 @@ const COMPANY_ITEMS = [
     },
     {
         title: "Client Support",
-        description: "Help for existing clients",
+        description: "Support for deployed models & APIs",
         href: "/support",
         icon: (
             <svg
@@ -690,41 +699,41 @@ const OFFICES = [
         ),
     },
     {
-        name: "India",
-        details: "India · IST (UTC+5:30) · India, South Asia",
-        href: "/contact?office=india",
+        name: "Pakistan",
+        details: "Pakistan · PKT (UTC+5) · Pakistan, South Asia",
+        href: "/contact?office=pakistan",
         flag: (
             <svg viewBox="0 0 24 24" className="h-6 w-6 rounded-full">
-                <clipPath id="in-clip">
+                <clipPath id="pk-clip">
                     <circle cx="12" cy="12" r="12" />
                 </clipPath>
-                <g clipPath="url(#in-clip)">
-                    <rect y="0" width="24" height="8" fill="#FF9933" />
-                    <rect y="8" width="24" height="8" fill="#FFFFFF" />
-                    <rect y="16" width="24" height="8" fill="#138808" />
-                    <circle
-                        cx="12"
-                        cy="12"
-                        r="2.6"
-                        fill="none"
-                        stroke="#000080"
-                        strokeWidth="1"
+                <g clipPath="url(#pk-clip)">
+                    <rect x="0" y="0" width="6.5" height="24" fill="#FFFFFF" />
+                    <rect x="6.5" y="0" width="17.5" height="24" fill="#01411C" />
+                    <circle cx="15" cy="12" r="4.6" fill="#FFFFFF" />
+                    <circle cx="16.4" cy="11" r="3.8" fill="#01411C" />
+                    <polygon
+                        points="17.8,9.2 18.3,10.6 19.8,10.6 18.6,11.5 19,12.9 17.8,12 16.6,12.9 17,11.5 15.8,10.6 17.3,10.6"
+                        fill="#FFFFFF"
                     />
-                    <circle cx="12" cy="12" r="0.8" fill="#000080" />
                 </g>
             </svg>
         ),
     },
 ];
 
-const PLATFORMS = [
-    { name: "Google", bg: "bg-white border border-black/10", text: "G", color: "text-[#4285F4]" },
-    { name: "Instagram", bg: "bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF]", text: "IG", color: "text-white text-[10px]" },
-    { name: "LinkedIn", bg: "bg-[#0A66C2]", text: "in", color: "text-white text-xs font-bold" },
-    { name: "YouTube", bg: "bg-[#FF0000]", text: "▶", color: "text-white text-[10px]" },
-    { name: "WhatsApp", bg: "bg-[#25D366]", text: "WA", color: "text-white text-[10px]" },
-    { name: "HubSpot", bg: "bg-[#FF7A59]", text: "HS", color: "text-white text-[10px]" },
-    { name: "Mailchimp", bg: "bg-[#FFE01B]", text: "MC", color: "text-[#0A0D18] text-[10px]" },
+const AI_TECH_STACK = [
+    { name: "Python", bg: "bg-[#3776AB]", text: "Py", color: "text-[#FFD43B] text-[10px]" },
+    { name: "TensorFlow", bg: "bg-[#FF6F00]", text: "TF", color: "text-white text-[10px]" },
+    { name: "PyTorch", bg: "bg-[#EE4C2C]", text: "PT", color: "text-white text-[10px]" },
+    { name: "Scikit-learn", bg: "bg-[#F7931E]", text: "SK", color: "text-white text-[10px]" },
+    { name: "Keras", bg: "bg-[#D00000]", text: "Ke", color: "text-white text-[10px]" },
+    { name: "Hugging Face", bg: "bg-[#FFD21E]", text: "HF", color: "text-[#0A0D18] text-[10px]" },
+    { name: "OpenAI", bg: "bg-[#111827] border border-white/20", text: "AI", color: "text-white text-[10px]" },
+    { name: "LangChain", bg: "bg-[#1C3C3C]", text: "LC", color: "text-white text-[10px]" },
+    { name: "Pandas", bg: "bg-[#150458]", text: "Pd", color: "text-white text-[10px]" },
+    { name: "NumPy", bg: "bg-[#4DABCF]", text: "NP", color: "text-white text-[10px]" },
+    { name: "SQL", bg: "bg-[#2563EB]", text: "SQL", color: "text-white text-[9px]" },
 ];
 
 function ArrowUpRight({ className = "h-3.5 w-3.5" }) {
@@ -747,8 +756,8 @@ function ArrowUpRight({ className = "h-3.5 w-3.5" }) {
 
 function AuditFooterStrip({ onClose }) {
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] bg-gradient-to-r from-[#F8FAFF] via-[#EFF6FF]/60 to-[#F8FAFF] px-6 py-3.5 lg:px-8">
-            <div className="flex items-center gap-2.5 text-sm text-gray-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-gradient-to-r from-[#0B0F17] via-[#0F172A] to-[#0B0F17] px-6 py-3.5 lg:px-8">
+            <div className="flex items-center gap-2.5 text-sm text-gray-400">
                 <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -756,22 +765,22 @@ function AuditFooterStrip({ onClose }) {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-[#2563EB]"
+                    className="h-4 w-4 shrink-0 text-[#60A5FA]"
                 >
                     <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
                 </svg>
                 <span>
-                    Free growth audit: we review your site, ads and tracking and send a
-                    90-day plan.
+                    Free AI &amp; data audit: we assess your data pipelines, ML readiness and
+                    automation opportunities for a 90-day roadmap.
                 </span>
             </div>
 
             <Link
                 href="/audit"
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] transition-colors hover:text-[#93C5FD]"
             >
-                <span>Get my free audit</span>
+                <span>Get my free AI audit</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
         </div>
@@ -780,7 +789,7 @@ function AuditFooterStrip({ onClose }) {
 
 export default function Header() {
     const [openDropdown, setOpenDropdown] = useState(null);
-    const [activeCategoryId, setActiveCategoryId] = useState("marketing");
+    const [activeCategoryId, setActiveCategoryId] = useState("ai-ml");
     const headerRef = useRef(null);
     const closeTimerRef = useRef(null);
 
@@ -826,31 +835,30 @@ export default function Header() {
     }, []);
 
     return (
-        <header className="font-body relative z-50 w-full px-4 py-4">
+        <header className="font-body relative z-50 w-full bg-black px-4 py-4">
             <div
                 ref={headerRef}
                 onMouseLeave={handleDelayedClose}
                 className="relative mx-auto max-w-7xl"
             >
                 {/* Top Bar */}
-                <div className="flex items-center justify-between rounded-full border border-black/5 bg-gradient-to-r from-white via-[#EFF6FF] to-[#DBEAFE] p-2 pl-4 shadow-md sm:pl-6 md:pl-8">
+                <div className="flex items-center justify-between rounded-full border border-white/10 bg-gradient-to-r from-[#0B0F17] via-[#0F172A] to-[#172554]/80 p-2 pl-4 shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:pl-6 md:pl-8">
                     {/* Brand */}
                     <Link
                         href="/"
                         onClick={() => setOpenDropdown(null)}
                         className="flex items-center gap-3"
                     >
-                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-[#000]">
-                            {/* <Image
-                src={logo}
-                alt="Tensyra logo"
-                fill
-                sizes="40px"
-                priority
-                className="object-cover"
-              /> */}
+                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-[#000] ring-1 ring-white/15">
+                            <Image
+                                src={logo}
+                                alt="Tensyra logo"
+                                sizes="40px"
+                                priority
+                                className="h-8 w-8 object-cover"
+                            />
                         </div>
-                        <span className="font-heading text-lg font-bold tracking-widest text-[#0A0D18] uppercase">
+                        <span className="font-heading text-lg font-bold tracking-widest text-white uppercase">
                             tensyra
                         </span>
                     </Link>
@@ -858,7 +866,7 @@ export default function Header() {
                     {/* Desktop Navigation */}
                     <nav
                         aria-label="Main navigation"
-                        className="hidden items-center gap-1 rounded-full border border-black/[0.06] bg-black/[0.02] p-2 text-sm text-gray-600 md:flex"
+                        className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-2 text-sm text-gray-300 md:flex"
                     >
                         {NAV_ITEMS.map(({ label, href, dropdownKey }) => {
                             const isOpen = dropdownKey && openDropdown === dropdownKey;
@@ -874,8 +882,8 @@ export default function Header() {
                                             setOpenDropdown(isOpen ? null : dropdownKey)
                                         }
                                         className={`group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2.5 leading-none transition-all duration-200 ${isOpen
-                                                ? "bg-white font-medium text-[#0A0D18] shadow-[0_2px_10px_rgba(0,0,0,0.08)]"
-                                                : "hover:bg-[#FAFAFA] hover:text-[#0A0D18] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
+                                                ? "bg-white/[0.1] font-medium text-white shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
+                                                : "hover:bg-white/[0.06] hover:text-white"
                                             }`}
                                     >
                                         <span>{label}</span>
@@ -889,8 +897,8 @@ export default function Header() {
                                                 strokeLinejoin="round"
                                                 aria-hidden="true"
                                                 className={`h-3 w-3 transition-transform duration-200 ${isOpen
-                                                        ? "rotate-180 text-[#2563EB]"
-                                                        : "group-hover:rotate-180 group-hover:text-[#2563EB]"
+                                                        ? "rotate-180 text-[#60A5FA]"
+                                                        : "group-hover:rotate-180 group-hover:text-[#60A5FA]"
                                                     }`}
                                             >
                                                 <path d="m6 9 6 6 6-6" />
@@ -906,7 +914,7 @@ export default function Header() {
                                     href={href}
                                     onMouseEnter={() => handleOpen(null)}
                                     onClick={() => setOpenDropdown(null)}
-                                    className="rounded-full px-5 py-2.5 leading-none transition-all duration-200 hover:bg-[#FAFAFA] hover:text-[#0A0D18] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
+                                    className="rounded-full px-5 py-2.5 leading-none transition-all duration-200 hover:bg-white/[0.06] hover:text-white"
                                 >
                                     {label}
                                 </Link>
@@ -919,7 +927,7 @@ export default function Header() {
                         <Link
                             href="/login"
                             aria-label="Login"
-                            className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white/60 text-gray-700 transition-colors hover:bg-[#FAFAFA]"
+                            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-gray-300 transition-colors hover:border-[#2563EB] hover:text-white"
                         >
                             <svg
                                 viewBox="0 0 24 24"
@@ -936,14 +944,14 @@ export default function Header() {
 
                         <Link
                             href="/audit"
-                            className="group font-heading relative isolate flex items-center gap-3 overflow-hidden rounded-full bg-[#2563EB] py-1.5 pr-1.5 pl-5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:bg-[#1D4ED8] hover:shadow-[0_4px_14px_rgba(37,99,235,0.4)]"
+                            className="group font-heading relative isolate flex items-center gap-3 overflow-hidden rounded-full bg-[#2563EB] py-1.5 pr-1.5 pl-5 text-sm font-medium text-white shadow-[0_4px_16px_rgba(37,99,235,0.35)] transition-all duration-300 hover:bg-[#1D4ED8] hover:shadow-[0_4px_20px_rgba(37,99,235,0.5)]"
                         >
                             <span
                                 aria-hidden="true"
                                 className="pointer-events-none absolute inset-0 z-0 -translate-x-[130%] -skew-x-[20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[130%]"
                             />
 
-                            <span className="relative z-10">Get a Free Audit</span>
+                            <span className="relative z-10">Get Free AI Audit</span>
 
                             <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#2563EB]">
                                 <svg
@@ -967,14 +975,14 @@ export default function Header() {
                 {openDropdown === "services" && (
                     <div
                         onMouseEnter={clearCloseTimer}
-                        className="absolute top-full right-0 left-0 mt-3 overflow-hidden rounded-[28px] border border-black/[0.07] bg-white/95 shadow-[0_24px_60px_-15px_rgba(10,13,24,0.18)] backdrop-blur-xl"
+                        className="absolute top-full right-0 left-0 mt-3 overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#0B0F17]/95 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
                     >
                         <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr]">
                             {/* Left Sidebar */}
-                            <div className="flex flex-col justify-between border-b border-black/[0.06] bg-gradient-to-b from-white to-[#F8FAFF] p-6 lg:border-r lg:border-b-0">
+                            <div className="flex flex-col justify-between border-b border-white/[0.07] bg-gradient-to-b from-[#0B0F17] to-[#0F172A]/60 p-6 lg:border-r lg:border-b-0">
                                 <div>
-                                    <p className="mb-4 px-2 text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase">
-                                        Services
+                                    <p className="mb-4 px-2 text-[11px] font-semibold tracking-[0.18em] text-gray-500 uppercase">
+                                        AI Services
                                     </p>
 
                                     <div className="space-y-2">
@@ -986,16 +994,16 @@ export default function Header() {
                                                     type="button"
                                                     onMouseEnter={() => setActiveCategoryId(cat.id)}
                                                     onClick={() => setActiveCategoryId(cat.id)}
-                                                    className={`flex w-full cursor-pointer items-center justify-between rounded-2xl p-3 text-left transition-all duration-200 ${isActive
-                                                            ? "bg-[#0A0D18] text-white shadow-md"
-                                                            : "text-[#0A0D18] hover:bg-[#EFF6FF]/80"
+                                                    className={`group flex w-full cursor-pointer items-center justify-between rounded-2xl border p-3 text-left transition-all duration-200 ${isActive
+                                                            ? "border-[#2563EB] bg-[#2563EB] text-white shadow-[0_6px_20px_rgba(37,99,235,0.3)]"
+                                                            : "border-transparent text-white hover:border-[#2563EB]/40 hover:bg-[#2563EB]/[0.12] hover:text-[#60A5FA]"
                                                         }`}
                                                 >
                                                     <div className="flex items-center gap-3">
                                                         <span
                                                             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${isActive
-                                                                    ? "bg-[#2563EB] text-white"
-                                                                    : "border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB]"
+                                                                    ? "bg-white text-[#2563EB]"
+                                                                    : "border border-[#2563EB]/30 bg-[#2563EB]/15 text-[#60A5FA] group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white"
                                                                 }`}
                                                         >
                                                             {cat.sidebarIcon}
@@ -1005,7 +1013,9 @@ export default function Header() {
                                                                 {cat.name}
                                                             </div>
                                                             <div
-                                                                className={`text-xs ${isActive ? "text-gray-400" : "text-gray-500"
+                                                                className={`text-xs ${isActive
+                                                                        ? "text-blue-100"
+                                                                        : "text-gray-400"
                                                                     }`}
                                                             >
                                                                 {cat.countLabel}
@@ -1021,13 +1031,13 @@ export default function Header() {
                                                             strokeWidth="2"
                                                             strokeLinecap="round"
                                                             strokeLinejoin="round"
-                                                            className="h-4 w-4 text-[#2563EB]"
+                                                            className="h-4 w-4 text-white"
                                                         >
                                                             <path d="M5 12h14" />
                                                             <path d="m13 6 6 6-6 6" />
                                                         </svg>
                                                     ) : (
-                                                        <ArrowUpRight className="h-3.5 w-3.5 text-gray-400" />
+                                                        <ArrowUpRight className="h-3.5 w-3.5 text-gray-500" />
                                                     )}
                                                 </button>
                                             );
@@ -1039,9 +1049,9 @@ export default function Header() {
                                     <Link
                                         href="/services"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="inline-flex items-center gap-1.5 px-2 text-sm font-medium text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+                                        className="inline-flex items-center gap-1.5 px-2 text-sm font-medium text-[#60A5FA] transition-colors hover:text-[#93C5FD]"
                                     >
-                                        <span>All 18 services</span>
+                                        <span>All 18 AI services</span>
                                         <ArrowUpRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>
@@ -1052,65 +1062,66 @@ export default function Header() {
                                 {/* Category Header */}
                                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                                     <div>
-                                        <h3 className="font-heading text-2xl font-bold text-[#0A0D18]">
+                                        <h3 className="font-heading text-2xl font-bold text-white">
                                             {activeCategory.name}
                                         </h3>
-                                        <p className="mt-1 text-sm text-gray-500">
+                                        <p className="mt-1 text-sm text-gray-400">
                                             {activeCategory.tagline}
                                         </p>
                                     </div>
 
                                     <div className="text-left sm:text-right">
-                                        <div className="font-heading text-2xl font-bold text-[#2563EB]">
+                                        <div className="font-heading text-2xl font-bold text-[#60A5FA]">
                                             {activeCategory.metricValue}
                                         </div>
-                                        <div className="text-xs text-gray-500">
+                                        <div className="text-xs text-gray-400">
                                             {activeCategory.metricLabel}
                                         </div>
                                     </div>
                                 </div>
 
-                                {/* 6 Service Cards */}
+                                {/* 6 Service Cards (border & icon badge turn #2563EB on hover) */}
                                 <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
                                     {activeCategory.items.map((item) => (
                                         <Link
                                             key={item.title}
                                             href={item.href}
                                             onClick={() => setOpenDropdown(null)}
-                                            className="group relative flex items-start gap-3.5 rounded-2xl border border-black/[0.07] bg-white p-4 transition-all duration-200 hover:border-[#2563EB]/35 hover:bg-[#F8FAFF] hover:shadow-[0_6px_20px_rgba(37,99,235,0.08)]"
+                                            className="group relative flex items-start gap-3.5 rounded-2xl border border-white/[0.08] bg-[#0F1522] p-4 transition-colors duration-200 hover:border-[#2563EB]"
                                         >
-                                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2563EB]/15 bg-[#EFF6FF] text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
+                                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 text-[#60A5FA] transition-colors duration-200 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                                                 {item.icon}
                                             </span>
 
                                             <div className="min-w-0 flex-1 pr-4">
-                                                <div className="font-heading text-[15px] font-semibold text-[#0A0D18]">
+                                                <div className="font-heading text-[15px] font-semibold text-white">
                                                     {item.title}
                                                 </div>
-                                                <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                                                <p className="mt-1 text-xs leading-relaxed text-gray-400">
                                                     {item.description}
                                                 </p>
                                             </div>
 
-                                            <ArrowUpRight className="absolute top-4 right-4 h-3.5 w-3.5 text-gray-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
+                                            <ArrowUpRight className="absolute top-4 right-4 h-3.5 w-3.5 text-gray-500" />
                                         </Link>
                                     ))}
                                 </div>
 
-                                {/* Platforms Bar */}
-                                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/[0.07] bg-[#FAFAFA] px-5 py-3">
+                                {/* AI Tech Stack Bar */}
+                                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-3">
                                     <div className="flex flex-wrap items-center gap-4">
-                                        <span className="text-[11px] font-semibold tracking-[0.16em] text-gray-400 uppercase">
-                                            Platforms We Run
+                                        <span className="text-[11px] font-semibold tracking-[0.16em] text-gray-500 uppercase">
+                                            AI Tech Stack
                                         </span>
-                                        <div className="flex items-center -space-x-1.5">
-                                            {PLATFORMS.map((p) => (
+                                        <div className="flex flex-wrap items-center -space-x-1.5">
+                                            {AI_TECH_STACK.map((tech) => (
                                                 <span
-                                                    key={p.name}
-                                                    title={p.name}
-                                                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold shadow-sm ring-2 ring-white ${p.bg} ${p.color}`}
+                                                    key={tech.name}
+                                                    title={tech.name}
+                                                    aria-label={tech.name}
+                                                    className={`flex h-7 w-7 items-center justify-center rounded-full font-semibold shadow-sm ring-2 ring-[#0B0F17] ${tech.bg} ${tech.color}`}
                                                 >
-                                                    {p.text}
+                                                    {tech.text}
                                                 </span>
                                             ))}
                                         </div>
@@ -1119,7 +1130,7 @@ export default function Header() {
                                     <Link
                                         href={activeCategory.auditHref}
                                         onClick={() => setOpenDropdown(null)}
-                                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0A0D18] transition-colors hover:text-[#2563EB]"
+                                        className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#60A5FA]"
                                     >
                                         <span>{activeCategory.auditLabel}</span>
                                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1136,12 +1147,12 @@ export default function Header() {
                 {openDropdown === "company" && (
                     <div
                         onMouseEnter={clearCloseTimer}
-                        className="absolute top-full right-0 left-0 mt-3 overflow-hidden rounded-[28px] border border-black/[0.07] bg-white/95 shadow-[0_24px_60px_-15px_rgba(10,13,24,0.18)] backdrop-blur-xl"
+                        className="absolute top-full right-0 left-0 mt-3 overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#0B0F17]/95 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
                     >
                         <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-[1.05fr_1fr] lg:p-8">
-                            {/* Left: Company Links */}
+                            {/* Left: Company Links (border-only box hover) */}
                             <div>
-                                <p className="mb-5 text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase">
+                                <p className="mb-5 text-[11px] font-semibold tracking-[0.18em] text-gray-500 uppercase">
                                     Company
                                 </p>
 
@@ -1151,16 +1162,16 @@ export default function Header() {
                                             key={item.title}
                                             href={item.href}
                                             onClick={() => setOpenDropdown(null)}
-                                            className="group -m-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F8FAFF]"
+                                            className="group -m-2 flex items-start gap-3.5 rounded-2xl border border-transparent p-2 transition-colors duration-200 hover:border-[#2563EB]"
                                         >
-                                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2563EB]/15 bg-[#EFF6FF] text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
+                                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 text-[#60A5FA] transition-colors duration-200 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                                                 {item.icon}
                                             </span>
                                             <div className="min-w-0">
-                                                <div className="font-heading text-[15px] font-semibold text-[#0A0D18] transition-colors group-hover:text-[#2563EB]">
+                                                <div className="font-heading text-[15px] font-semibold text-white">
                                                     {item.title}
                                                 </div>
-                                                <p className="mt-0.5 truncate text-xs text-gray-500">
+                                                <p className="mt-0.5 truncate text-xs text-gray-400">
                                                     {item.description}
                                                 </p>
                                             </div>
@@ -1169,9 +1180,9 @@ export default function Header() {
                                 </div>
                             </div>
 
-                            {/* Right: Our Offices */}
+                            {/* Right: Our Offices (border-only box hover) */}
                             <div>
-                                <p className="mb-5 text-[11px] font-semibold tracking-[0.18em] text-gray-400 uppercase">
+                                <p className="mb-5 text-[11px] font-semibold tracking-[0.18em] text-gray-500 uppercase">
                                     Our Offices
                                 </p>
 
@@ -1181,23 +1192,23 @@ export default function Header() {
                                             key={office.name}
                                             href={office.href}
                                             onClick={() => setOpenDropdown(null)}
-                                            className="group flex items-center justify-between gap-4 rounded-2xl border border-black/[0.07] bg-white px-5 py-4 transition-all duration-200 hover:border-[#2563EB]/35 hover:bg-[#F8FAFF] hover:shadow-[0_6px_20px_rgba(37,99,235,0.08)]"
+                                            className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0F1522] px-5 py-4 transition-colors duration-200 hover:border-[#2563EB]"
                                         >
                                             <div className="flex min-w-0 items-center gap-4">
-                                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-[#F8FAFF]">
+                                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]">
                                                     {office.flag}
                                                 </span>
                                                 <div className="min-w-0">
-                                                    <div className="font-heading text-[15px] font-semibold text-[#0A0D18]">
+                                                    <div className="font-heading text-[15px] font-semibold text-white">
                                                         {office.name}
                                                     </div>
-                                                    <p className="mt-0.5 truncate text-xs text-gray-500">
+                                                    <p className="mt-0.5 truncate text-xs text-gray-400">
                                                         {office.details}
                                                     </p>
                                                 </div>
                                             </div>
 
-                                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-gray-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
+                                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-gray-500" />
                                         </Link>
                                     ))}
                                 </div>
