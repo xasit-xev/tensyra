@@ -19,8 +19,8 @@ export default function Home() {
     <>
       <Header />
 
+      {/* <About />
       <AnimatedBar />
-      <About />
       <Capabilities />
       <EngagementModels />
       <Results />
@@ -29,9 +29,9 @@ export default function Home() {
       <WeWork />
       <ClientStories />
       <Development />
-      <Insight />
+      <Insight /> */}
 
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }
