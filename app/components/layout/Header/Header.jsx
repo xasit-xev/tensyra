@@ -616,8 +616,8 @@ export default function Header() {
                                         aria-expanded={isOpen}
                                         aria-haspopup="true"
                                         className={`flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all duration-150 ${isOpen
-                                            ? 'border-white/[0.14] bg-white/[0.08] text-white'
-                                            : 'border-transparent text-zinc-400 hover:border-white/[0.12] hover:bg-white/[0.08] hover:text-white'
+                                                ? 'border-white/[0.14] bg-white/[0.08] text-white'
+                                                : 'border-transparent text-zinc-400 hover:border-white/[0.12] hover:bg-white/[0.08] hover:text-white'
                                             }`}
                                         style={{
                                             fontFamily: 'var(--font-montserrat), sans-serif',
@@ -689,8 +689,8 @@ export default function Header() {
                 <div
                     onMouseEnter={clearCloseTimeout}
                     className={`hidden transition-all duration-150 ease-out lg:block ${activeMenu
-                        ? 'pointer-events-auto translate-y-0 opacity-100'
-                        : 'pointer-events-none -translate-y-1.5 opacity-0'
+                            ? 'pointer-events-auto translate-y-0 opacity-100'
+                            : 'pointer-events-none -translate-y-1.5 opacity-0'
                         }`}
                     aria-hidden={!activeMenu}
                 >
@@ -720,15 +720,15 @@ export default function Header() {
                                                         onClick={() => setActiveCategory(category.key)}
                                                         onMouseEnter={() => setActiveCategory(category.key)}
                                                         className={`group flex w-full items-center justify-between rounded-2xl border px-3.5 py-3 text-left transition-colors duration-150 ${isActive
-                                                            ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
-                                                            : 'border-transparent bg-[#000000] text-zinc-400 hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                                                                ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                                                                : 'border-transparent bg-[#000000] text-zinc-400 hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
                                                             }`}
                                                     >
                                                         <div className="flex items-center gap-3">
                                                             <span
                                                                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-white transition-colors ${isActive
-                                                                    ? 'border-white/25 bg-white/15'
-                                                                    : 'border-white/[0.08] bg-[#000000] group-hover:border-[#1D4ED8]'
+                                                                        ? 'border-white/25 bg-white/15'
+                                                                        : 'border-white/[0.08] bg-[#000000] group-hover:border-[#1D4ED8]'
                                                                     }`}
                                                             >
                                                                 <CategoryIcon className="h-4 w-4 text-white" />
@@ -736,8 +736,8 @@ export default function Header() {
                                                             <div>
                                                                 <div
                                                                     className={`text-[13.5px] font-semibold leading-tight transition-colors ${isActive
-                                                                        ? 'text-white'
-                                                                        : 'text-zinc-300 group-hover:text-[#1D4ED8]'
+                                                                            ? 'text-white'
+                                                                            : 'text-zinc-300 group-hover:text-[#1D4ED8]'
                                                                         }`}
                                                                     style={{
                                                                         fontFamily:
@@ -748,8 +748,8 @@ export default function Header() {
                                                                 </div>
                                                                 <div
                                                                     className={`mt-0.5 text-[11.5px] transition-colors ${isActive
-                                                                        ? 'text-blue-100'
-                                                                        : 'text-zinc-500 group-hover:text-[#1D4ED8]/80'
+                                                                            ? 'text-blue-100'
+                                                                            : 'text-zinc-500 group-hover:text-[#1D4ED8]/80'
                                                                         }`}
                                                                 >
                                                                     {category.countLabel}
@@ -1024,9 +1024,9 @@ export default function Header() {
                     )}
                 </div>
 
-                {/* Mobile Drawer — Matching Screenshot Structure in Pure Black + #1D4ED8 Theme */}
+                {/* Mobile Drawer — Compact Fit + 100dvh Scroll Safety */}
                 {isMobileMenuOpen && (
-                    <div className="mt-3 max-h-[calc(100vh-88px)] overflow-y-auto rounded-[24px] border border-white/[0.12] bg-[#000000] px-4 py-3 lg:hidden">
+                    <div className="mt-2.5 max-h-[calc(100dvh-92px)] overflow-y-auto overscroll-contain rounded-[22px] border border-white/[0.12] bg-[#000000] px-4 py-2.5 pb-4 lg:hidden">
                         <nav aria-label="Mobile Navigation">
                             {/* 3 Expandable AI Capability Rows */}
                             <div className="divide-y divide-white/[0.08]">
@@ -1047,20 +1047,20 @@ export default function Header() {
                                                     )
                                                 }
                                                 aria-expanded={isExpanded}
-                                                className="group flex w-full items-center justify-between py-3.5 text-left"
+                                                className="group flex w-full items-center justify-between py-2.5 text-left"
                                             >
-                                                <div className="flex items-center gap-3.5">
+                                                <div className="flex items-center gap-3">
                                                     <span
-                                                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors ${isExpanded
-                                                            ? 'border-[#1D4ED8] bg-[#1D4ED8]'
-                                                            : 'border-white/[0.14] bg-[#000000] group-hover:border-[#1D4ED8]'
+                                                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${isExpanded
+                                                                ? 'border-[#1D4ED8] bg-[#1D4ED8]'
+                                                                : 'border-white/[0.14] bg-[#000000] group-hover:border-[#1D4ED8]'
                                                             }`}
                                                     >
                                                         <CategoryIcon className="h-4 w-4 text-white" />
                                                     </span>
                                                     <div>
                                                         <div
-                                                            className="text-[14.5px] font-semibold leading-tight text-white"
+                                                            className="text-[13.5px] font-semibold leading-tight text-white"
                                                             style={{
                                                                 fontFamily:
                                                                     'var(--font-montserrat), sans-serif',
@@ -1068,7 +1068,7 @@ export default function Header() {
                                                         >
                                                             {category.label}
                                                         </div>
-                                                        <div className="mt-0.5 text-[12px] text-zinc-400">
+                                                        <div className="mt-0.5 text-[11.5px] text-zinc-400">
                                                             {category.countLabel}
                                                         </div>
                                                     </div>
@@ -1082,7 +1082,7 @@ export default function Header() {
                                             </button>
 
                                             {isExpanded && (
-                                                <div className="grid grid-cols-1 gap-2 pb-4 sm:grid-cols-2">
+                                                <div className="grid grid-cols-1 gap-2 pb-3 sm:grid-cols-2">
                                                     {category.services.map((service) => {
                                                         const ServiceIcon =
                                                             ICON_MAP[service.icon] || Brain;
@@ -1093,14 +1093,14 @@ export default function Header() {
                                                                 onClick={() =>
                                                                     setIsMobileMenuOpen(false)
                                                                 }
-                                                                className="group flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#000000] p-3 transition-colors hover:border-[#1D4ED8]"
+                                                                className="group flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#000000] p-2.5 transition-colors hover:border-[#1D4ED8]"
                                                             >
                                                                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-[#000000] transition-colors group-hover:border-[#1D4ED8] group-hover:bg-[#1D4ED8]">
                                                                     <ServiceIcon className="h-4 w-4 text-white" />
                                                                 </span>
                                                                 <div className="min-w-0">
                                                                     <div
-                                                                        className="text-[13px] font-semibold text-white"
+                                                                        className="text-[12.5px] font-semibold text-white"
                                                                         style={{
                                                                             fontFamily:
                                                                                 'var(--font-montserrat), sans-serif',
@@ -1108,7 +1108,7 @@ export default function Header() {
                                                                     >
                                                                         {service.title}
                                                                     </div>
-                                                                    <p className="mt-0.5 text-[11.5px] leading-snug text-zinc-400">
+                                                                    <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">
                                                                         {service.description}
                                                                     </p>
                                                                 </div>
@@ -1121,26 +1121,26 @@ export default function Header() {
                                     );
                                 })}
 
-                                {/* Clean Divider Link Rows (Work, Industries, Research, About Us, Engagements, Contact) */}
+                                {/* Clean Divider Link Rows */}
                                 {MOBILE_LINKS.map((item) => (
                                     <Link
                                         key={item.label}
                                         href={item.href}
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="flex items-center justify-between py-3.5 text-[14.5px] font-medium text-white transition-colors hover:text-[#1D4ED8]"
+                                        className="flex items-center justify-between py-2.5 text-[13.5px] font-medium text-white transition-colors hover:text-[#1D4ED8]"
                                         style={{
                                             fontFamily: 'var(--font-montserrat), sans-serif',
                                         }}
                                     >
                                         <span>{item.label}</span>
-                                        <ArrowUpRight className="h-4 w-4 text-white" />
+                                        <ArrowUpRight className="h-3.5 w-3.5 text-white" />
                                     </Link>
                                 ))}
                             </div>
 
                             {/* 3-Column Office Flag Cards (USA, Dubai, Pakistan) */}
-                            <div className="border-t border-white/[0.08] pt-4">
-                                <div className="grid grid-cols-3 gap-2.5">
+                            <div className="border-t border-white/[0.08] pt-3">
+                                <div className="grid grid-cols-3 gap-2">
                                     {OFFICES.map((office) => {
                                         const FlagIcon = FLAG_MAP[office.flag] || USFlag;
                                         return (
@@ -1148,11 +1148,11 @@ export default function Header() {
                                                 key={office.country}
                                                 href={office.href}
                                                 onClick={() => setIsMobileMenuOpen(false)}
-                                                className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/[0.12] bg-[#000000] px-2 py-3.5 text-center transition-colors hover:border-[#1D4ED8]"
+                                                className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/[0.12] bg-[#000000] px-2 py-2.5 text-center transition-colors hover:border-[#1D4ED8]"
                                             >
                                                 <FlagIcon />
                                                 <span
-                                                    className="text-[12.5px] font-medium text-white"
+                                                    className="text-[12px] font-medium text-white"
                                                     style={{
                                                         fontFamily:
                                                             'var(--font-montserrat), sans-serif',
@@ -1167,11 +1167,11 @@ export default function Header() {
                             </div>
 
                             {/* Bottom Stacked Full-Width Pill Buttons */}
-                            <div className="mt-5 flex flex-col gap-2.5 pb-1">
+                            <div className="mt-3.5 flex flex-col gap-2">
                                 <Link
                                     href={HEADER_ACTIONS.cta.href}
                                     onClick={() => setIsMobileMenuOpen(false)}
-                                    className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1D4ED8] py-2.5 pl-5 pr-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+                                    className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1D4ED8] py-2 pl-5 pr-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E40AF]"
                                     style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
                                 >
                                     <span>{HEADER_ACTIONS.cta.label}</span>
@@ -1183,10 +1183,10 @@ export default function Header() {
                                 <Link
                                     href={HEADER_ACTIONS.portal.href}
                                     onClick={() => setIsMobileMenuOpen(false)}
-                                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-[#000000] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:border-[#1D4ED8]"
+                                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-[#000000] px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:border-[#1D4ED8]"
                                     style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
                                 >
-                                    <Lock className="h-4 w-4 text-white" />
+                                    <Lock className="h-3.5 w-3.5 text-white" />
                                     <span>{HEADER_ACTIONS.portal.label}</span>
                                 </Link>
                             </div>
